@@ -1,0 +1,117 @@
+{
+  "trained_at": "2026-12-01T09:01:49.159138",
+  "feature_names": [
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "intersection_code",
+    "road_type_code",
+    "recent_average",
+    "previous_congestion"
+  ],
+  "road_type_codes": {
+    "highway": 0,
+    "arterial": 1,
+    "collector": 2,
+    "local": 3,
+    "service": 4
+  },
+  "settings": {
+    "model": "compare",
+    "target": "vehicle_count",
+    "test_fraction": 0.2,
+    "min_samples": 48
+  },
+  "data_source": "synthetic (simulated history seeded for demonstration)",
+  "sample_count": 4326,
+  "train_samples": 3460,
+  "test_samples": 866,
+  "metrics": [
+    {
+      "model": "linear_regression",
+      "label": "Linear Regression (vehicle count)",
+      "mae": 7.1156,
+      "mse": 80.4281,
+      "rmse": 8.9682,
+      "r2": 0.7749,
+      "train_samples": 3460,
+      "test_samples": 866,
+      "target": "vehicle_count",
+      "data_source": "synthetic (simulated history seeded for demonstration)"
+    },
+    {
+      "model": "linear_regression",
+      "label": "Linear Regression (congestion index)",
+      "mae": 0.0712,
+      "mse": 0.008,
+      "rmse": 0.0897,
+      "r2": 0.7749,
+      "train_samples": 3460,
+      "test_samples": 866,
+      "target": "congestion_index",
+      "data_source": "synthetic (simulated history seeded for demonstration)"
+    },
+    {
+      "model": "random_forest",
+      "label": "Random Forest Regressor (vehicle count)",
+      "mae": 3.6257,
+      "mse": 20.9379,
+      "rmse": 4.5758,
+      "r2": 0.9414,
+      "train_samples": 3460,
+      "test_samples": 866,
+      "target": "vehicle_count",
+      "data_source": "synthetic (simulated history seeded for demonstration)"
+    },
+    {
+      "model": "random_forest",
+      "label": "Random Forest Regressor (congestion index)",
+      "mae": 0.0363,
+      "mse": 0.0021,
+      "rmse": 0.0458,
+      "r2": 0.9414,
+      "train_samples": 3460,
+      "test_samples": 866,
+      "target": "congestion_index",
+      "data_source": "synthetic (simulated history seeded for demonstration)"
+    }
+  ],
+  "saved": {
+    "linear_regression:vehicle_count": {
+      "file": "linear_regression__vehicle_count.joblib",
+      "rmse": 8.968174282962961,
+      "mae": 7.115591028555882,
+      "r2": 0.7749386869307507
+    },
+    "linear_regression:congestion_index": {
+      "file": "linear_regression__congestion_index.joblib",
+      "rmse": 0.08968174282962962,
+      "mae": 0.07115591028555883,
+      "r2": 0.7749386869307507
+    },
+    "random_forest:vehicle_count": {
+      "file": "random_forest__vehicle_count.joblib",
+      "rmse": 4.575796142720022,
+      "mae": 3.6256759758107573,
+      "r2": 0.9414096482914575
+    },
+    "random_forest:congestion_index": {
+      "file": "random_forest__congestion_index.joblib",
+      "rmse": 0.04577004826362658,
+      "mae": 0.03626339895289704,
+      "r2": 0.9413786912511527
+    }
+  },
+  "best_by_target": {
+    "vehicle_count": "random_forest",
+    "congestion_index": "random_forest"
+  },
+  "best_model": "random_forest",
+  "medians": {
+    "recent_average": 27.666666666666668,
+    "previous_congestion": 0.26,
+    "vehicle_count": 26.0
+  },
+  "leakage_note": "The split is chronological: the most recent records form the test set. Lag features (recent_average, previous_congestion) are shifted by one observation and never include the target row."
+}

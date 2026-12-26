@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="AI-based intelligent traffic management and route-finding operations console for local graph and real-world road networks.">
+  <title>AITMS · Intelligent Traffic Management</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('aitms.theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-card">
+      <div class="boot-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 18h3l2-5h6l2 5h3"/><path d="M8 13 6 7h12l-2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M12 2v4"/>
+        </svg>
+      </div>
+      <h1>AI Traffic Management</h1>
+      <p>Connecting to the local operations engine…</p>
+      <div class="bar-loader"><span></span></div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#/dashboard" aria-label="AITMS dashboard">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 18h3l2-5h6l2 5h3"/><path d="M8 13 6 7h12l-2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M12 2v4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>AITMS</strong>
+          <span>Traffic intelligence</span>
+        </div>
+      </a>
+      <div class="nav-scroll" id="nav"></div>
+      <div class="sidebar-foot">
+        <div class="sidebar-user">
+          <div class="avatar" id="side-avatar">?</div>
+          <div class="who">
+            <strong id="side-name">Loading…</strong>
+            <span id="side-role">—</span>
+          </div>
+          <button class="icon-btn" id="side-logout" title="Sign out" aria-label="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="icon-btn" id="sidebar-toggle" title="Toggle sidebar (Ctrl+B)" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+        </button>
+        <div class="crumbs">
+          <span class="crumb-root">AITMS / Operations console</span>
+          <strong id="page-title">Dashboard</strong>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="topbar-status">
+          <span class="chip live hide-md"><span class="dot"></span><span id="engine-status">Engine ready</span></span>
+          <span class="chip density-chip" id="density-chip"><span class="dot"></span><span id="density-text">Density —</span></span>
+          <button class="icon-btn" id="refresh-btn" title="Refresh page data" aria-label="Refresh page data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L3 9M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3M21 20v-5h-5"/></svg>
+          </button>
+          <button class="icon-btn" id="top-profile" title="Profile and account" aria-label="Profile and account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1">
+        <div class="loading-panel"><span class="spinner dark"></span><span>Loading workspace…</span></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toasts" class="toast-stack" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <div style="padding:40px;font-family:Segoe UI,sans-serif;color:#e5e7eb;background:#0b1120">
+      AITMS needs JavaScript enabled in your browser.
+    </div>
+  </noscript>
+
+  <script src="/assets/vendor/chart.umd.js"></script>
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/assets/js/app.js?v=20261214a"></script>
+</body>
+</html>

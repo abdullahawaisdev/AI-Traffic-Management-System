@@ -1,0 +1,26 @@
+@'
+
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local data and backups
+data/backups/
+data/logs/
+data/uploads/
+data/**/*.db-shm
+data/**/*.db-wal
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+'@ | Add-Content .gitignore

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1120">
+  <title>Sign in · AITMS</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('aitms.theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+</head>
+<body class="auth-body">
+  <section class="auth-hero">
+    <div class="auth-hero-top">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 18h3l2-5h6l2 5h3"/><path d="M8 13 6 7h12l-2 6"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M12 2v4"/>
+        </svg>
+      </div>
+      <div class="brand-text"><strong>AITMS</strong><span>Traffic intelligence</span></div>
+    </div>
+
+    <div>
+      <h1>Welcome to AITMS</h1>
+      <p class="lead">Count vehicles from photos and videos, find the best routes, and see traffic on a map.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <div><strong>Count vehicles</strong><span>Upload a photo or video</span></div>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6.5"/></svg>
+          <div><strong>Find routes</strong><span>Compare 6 route-finding methods</span></div>
+        </div>
+        <div class="auth-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg>
+          <div><strong>Two maps</strong><span>Offline map and live street map</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-foot">AITMS 1.0 · Traffic management project</div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your AITMS account to continue.</p>
+
+      <div class="auth-toggle" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="active" data-mode="login" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" data-mode="register" role="tab" aria-selected="false">Create account</button>
+      </div>
+
+      <div class="alert alert-danger auth-error" id="auth-error" role="alert"></div>
+
+      <form class="auth-form" id="login-form">
+        <div class="field">
+          <label for="login-username">Username or email</label>
+          <input class="input" id="login-username" name="username" autocomplete="username" placeholder="admin" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        </div>
+        <button class="btn btn-primary btn-block" id="login-submit" type="submit">Sign in to AITMS</button>
+      </form>
+
+      <form class="auth-form hidden" id="register-form">
+        <div class="field">
+          <label for="reg-fullname">Full name</label>
+          <input class="input" id="reg-fullname" name="full_name" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="reg-username">Username</label>
+          <input class="input" id="reg-username" name="username" autocomplete="username" pattern="[A-Za-z0-9_.\-]{3,40}" placeholder="e.g. operator.ali" required>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input class="input" id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="reg-role">Requested role</label>
+          <select class="select" id="reg-role" name="role">
+            <option value="viewer">Viewer — read-only monitoring</option>
+            <option value="operator">Operator — routing and operations</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+        </div>
+        <div class="field">
+          <label for="reg-confirm">Confirm password</label>
+          <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="btn btn-primary btn-block" id="register-submit" type="submit">Create account</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demonstration accounts</strong>
+        <table class="demo-table">
+          <thead><tr><th>Role</th><th>Username</th><th>Password</th></tr></thead>
+          <tbody>
+            <tr><td>Administrator</td><td><code>admin</code></td><td><code>Admin@123</code></td></tr>
+            <tr><td>Operator</td><td><code>operator</code></td><td><code>Operator@123</code></td></tr>
+            <tr><td>Viewer</td><td><code>viewer</code></td><td><code>Viewer@123</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="auth-note">New users can create an account on the Create account tab.</p>
+    </div>
+  </section>
+
+  <div id="toasts" class="toast-stack" aria-live="polite"></div>
+  <script type="module" src="/assets/js/login.js"></script>
+</body>
+</html>
